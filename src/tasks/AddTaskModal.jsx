@@ -11,7 +11,7 @@ const AddTaskModal = ({ onSave, taskToUpdate, onCloseModal }) => {
       isFavorite: false,
     }
   );
-  const [isAdd, setIsAdd] = useState(Object.is(taskToUpdate, null));
+  const [isAdd] = useState(Object.is(taskToUpdate, null));
   const handleChange = (e) => {
     e.preventDefault();
     const name = e.target.name;
