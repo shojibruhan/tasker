@@ -1,10 +1,15 @@
 import React from "react";
+import Footer from "./components/Footer";
+import Header from "./components/Header";
+import HeroSection from "./components/HeroSection";
 
 const App = () => {
   return (
-    <div>
-      <h1 className=" text-2xl text-amber-400 text-center">Welcom to Tasker</h1>
-    </div>
+    <>
+      <Header />
+      <HeroSection />
+      <Footer />
+    </>
   );
 };
 
