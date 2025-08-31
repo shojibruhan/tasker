@@ -43,6 +43,14 @@ const TaskBoard = () => {
     setTasks([...tasks]);
   };
 
+  const handleFavourite = (taskId) => {
+    const taskIndex = tasks.findIndex((task) => task.id === taskId);
+    const newTask = [...tasks];
+
+    newTask[taskIndex].isFavorite = !newTask[taskIndex].isFavorite;
+    setTasks(newTask);
+  };
+
   const handleCloseModal = () => {
     setShowModal(false);
     setTaskToUpdate(null);
@@ -72,6 +80,7 @@ const TaskBoard = () => {
             tasks={tasks}
             onEdit={handleEditTask}
             onDelete={handleDeleteTask}
+            onFav={handleFavourite}
           />
         </div>
       </div>
