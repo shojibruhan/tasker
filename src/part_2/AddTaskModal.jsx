@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const AddTaskModal = ({ onSave, taskToUpdate }) => {
+const AddTaskModal = ({ onSave, taskToUpdate, onClose }) => {
   const [task, setTask] = useState(
     taskToUpdate || {
       id: crypto.randomUUID(),
@@ -101,7 +101,14 @@ const AddTaskModal = ({ onSave, taskToUpdate }) => {
           </div>
         </div>
 
-        <div className="mt-16 flex justify-center lg:mt-20">
+        <div className="mt-16 flex justify-around lg:mt-20">
+          <button
+            type="button"
+            className="rounded bg-red-600 px-4 py-2 text-white transition-all hover:opacity-80"
+            onClick={onClose}
+          >
+            Close
+          </button>
           <button
             type="submit"
             className="rounded bg-blue-600 px-4 py-2 text-white transition-all hover:opacity-80"

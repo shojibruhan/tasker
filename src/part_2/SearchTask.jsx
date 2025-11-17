@@ -1,8 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 
 const SearchTask = () => {
+  const [searchTerm, setSearchTerm] = useState("");
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log(e.target.value);
+  };
   return (
-    <form>
+    <form onSubmit={handleSubmit}>
       <div className="flex">
         <div className="relative overflow-hidden rounded-lg text-gray-50 md:min-w-[380px] lg:min-w-[440px]">
           <input
