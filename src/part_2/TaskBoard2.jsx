@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import defaultTask from "../database/db";
 import AddTaskModal from "./AddTaskModal";
+import ConfirmModal from "./ConfirmModal";
 import SearchTask from "./SearchTask";
 import TaskAction from "./TaskAction";
 import TaskList from "./TaskList";
@@ -8,9 +9,25 @@ import TaskList from "./TaskList";
 const TaskBoard2 = () => {
   const [tasks, setTasks] = useState(defaultTask);
   const [showAddTaskModal, setShowAddTaskModal] = useState(false);
-  const handleAddTask = (newTask) => {
+  const [taskToUpdate, setTaskToUpdate] = useState(null);
+  const [confirmModal, setConfirmModal] = useState(false);
+
+  // create task
+  const handleAddTask = (newTask, isAdd) => {
+    if (isAdd) {
+      setTasks([...tasks, newTask]);
+    } else {
+      const updatedTask = tasks.map((task) => {
+        if (task.id === newTask.id) {
+          return newTask;
+        }
+        return task;
+      });
+      setTasks(updatedTask);
+      console.log("testing update");
+    }
+
     console.log("Add Task", newTask);
-    setTasks([...tasks, newTask]);
     setShowAddTaskModal(false);
   };
 
@@ -18,9 +35,12 @@ const TaskBoard2 = () => {
   const handleEditTask = (taskId) => {
     // console.log(task);
     const task = tasks.find((task) => task.id === taskId);
-    console.log(task);
+    console.log("handleEditTask: ", task);
+    setTaskToUpdate(task);
+    setShowAddTaskModal(true);
   };
 
+  // delete a task
   const handleDeleteTask = (taskId) => {
     const task = tasks.filter((task) => task.id !== taskId);
     // console.log(task);
@@ -30,10 +50,27 @@ const TaskBoard2 = () => {
   // delete all task
   const handleDeleteAllTask = () => {
     console.log("Delete All Task");
+    // const ok = window.confirm("Are you sure you want to delete all tasks?");
+    // if (!ok) return;
+    // tasks.length = 0;
+    // setTasks([...tasks]);
+    // setTasks([...tasks, null]);
+    // setConfirmModal(true);
+    setTasks([]);
+    setConfirmModal(false);
   };
+  //   const handleCloseModal= ()
   return (
     <section className="mb-20" id="tasks">
-      {showAddTaskModal && <AddTaskModal onSave={handleAddTask} />}
+      {showAddTaskModal && (
+        <AddTaskModal onSave={handleAddTask} taskToUpdate={taskToUpdate} />
+      )}
+      {confirmModal && (
+        <ConfirmModal
+          onConfirmDelete={handleDeleteAllTask}
+          closeModal={() => setConfirmModal(false)}
+        />
+      )}
       <div className="container">
         <div className="p-2 flex justify-end">
           <SearchTask />
@@ -42,7 +79,7 @@ const TaskBoard2 = () => {
         <div className="rounded-xl border border-[rgba(206,206,206,0.12)] bg-[#1D212B] px-6 py-8 md:px-9 md:py-16">
           <TaskAction
             onAddTask={() => setShowAddTaskModal(true)}
-            onDeleteAllTask={handleDeleteAllTask}
+            onDeleteAllTask={() => setConfirmModal(true)}
           />
           <TaskList
             tasks={tasks}
