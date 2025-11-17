@@ -13,6 +13,21 @@ const TaskBoard2 = () => {
     setTasks([...tasks, newTask]);
     setShowAddTaskModal(false);
   };
+
+  // Edit a task
+  const handleEditTask = (taskId) => {
+    // console.log(task);
+    const task = tasks.find((task) => task.id === taskId);
+    console.log(task);
+  };
+
+  const handleDeleteTask = (taskId) => {
+    const task = tasks.filter((task) => task.id !== taskId);
+    // console.log(task);
+    setTasks(task);
+  };
+
+  // delete all task
   const handleDeleteAllTask = () => {
     console.log("Delete All Task");
   };
@@ -29,7 +44,11 @@ const TaskBoard2 = () => {
             onAddTask={() => setShowAddTaskModal(true)}
             onDeleteAllTask={handleDeleteAllTask}
           />
-          <TaskList tasks={tasks} />
+          <TaskList
+            tasks={tasks}
+            onEdit={handleEditTask}
+            onDelete={handleDeleteTask}
+          />
         </div>
       </div>
     </section>
