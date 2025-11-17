@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import defaultTask from "../database/db";
+import NoTaskFound from "../tasks/NoTaskFound";
 import AddTaskModal from "./AddTaskModal";
 import ConfirmModal from "./ConfirmModal";
 import SearchTask from "./SearchTask";
@@ -116,12 +117,16 @@ const TaskBoard2 = () => {
             onAddTask={() => setShowAddTaskModal(true)}
             onDeleteAllTask={() => setConfirmModal(true)}
           />
-          <TaskList
-            tasks={tasks}
-            onEdit={handleEditTask}
-            onDelete={handleDeleteTask}
-            onFav={handleFavourite}
-          />
+          {tasks.length > 0 ? (
+            <TaskList
+              tasks={tasks}
+              onEdit={handleEditTask}
+              onDelete={handleDeleteTask}
+              onFav={handleFavourite}
+            />
+          ) : (
+            <NoTaskFound />
+          )}
         </div>
       </div>
     </section>
